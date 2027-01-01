@@ -40,7 +40,7 @@ status="live"
 display_decimals=0
 is_asset_anchored=false
 name="MTDL"
-desc="MTDL - a token to pay for the services of the MTDL Think Tank"
+desc="MTDL - a token to pay for the services of the Programyzer Think Tank"
 image="https://programyzer.com/mtdl.png"
 `
 
