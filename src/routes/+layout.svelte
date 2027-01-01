@@ -1,11 +1,14 @@
 <script lang="ts">
   import "../app.css"
-  import { navigating } from "$app/stores"
+  import { navigating } from "$app/state"
   import { expoOut } from "svelte/easing"
   import { slide } from "svelte/transition"
+  import type { Snippet } from "svelte"
+
+  let { children }: { children: Snippet } = $props()
 </script>
 
-{#if $navigating}
+{#if navigating.to}
   <!-- 
     Loading animation for next page since svelte doesn't show any indicator. 
      - delay 100ms because most page loads are instant, and we don't want to flash 
@@ -18,4 +21,4 @@
     in:slide={{ delay: 100, duration: 12000, axis: "x", easing: expoOut }}
   ></div>
 {/if}
-<slot />
+{@render children()}
